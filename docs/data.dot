@@ -1,0 +1,1 @@
+digraph G {node [shape=record,fontname="DejaVu Sans",style=filled,fillcolor="#e6f4ea"]; actions [label="{actions|id INTEGER PK|material TEXT|kg REAL|points INTEGER|date TEXT}"]; summary [label="{Вычисляемые данные|Баланс SUM(points)|Вес SUM(kg)|Количество COUNT(*)}"]; actions -> summary [label="агрегация",fontname="DejaVu Sans"];}

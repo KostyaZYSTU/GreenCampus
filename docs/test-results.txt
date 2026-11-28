@@ -1,0 +1,98 @@
+127.0.0.1 - - [28/Nov/2026 12:06:59] "GET /api/state HTTP/1.1" 401 -
+127.0.0.1 - - [28/Nov/2026 12:06:59] "POST /api/register HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/register HTTP/1.1" 409 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/register HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/ticket HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/actions HTTP/1.1" 201 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/ticket HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/actions HTTP/1.1" 400 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/ticket HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/actions HTTP/1.1" 400 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/ticket HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/actions HTTP/1.1" 400 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/ticket HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/actions HTTP/1.1" 409 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/logout HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "GET /api/state HTTP/1.1" 401 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/login HTTP/1.1" 401 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/profile HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/buy HTTP/1.1" 409 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/ticket HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/actions HTTP/1.1" 201 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/buy HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/buy HTTP/1.1" 409 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "GET /api/chat HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/reset/request HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/reset/confirm HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "GET /api/state HTTP/1.1" 401 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/login HTTP/1.1" 401 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:00] "POST /api/reset/confirm HTTP/1.1" 400 -
+.127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/register HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/register HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "GET /api/admin HTTP/1.1" 403 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "GET /api/admin HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/ticket HTTP/1.1" 200 -
+/mnt/data/GreenCampus_v5/backend/server.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f3e1b09dd50>
+  return c.execute('SELECT COALESCE(SUM(points),0) FROM actions WHERE user_id=?',(uid,)).fetchone()[0]-c.execute('SELECT COALESCE(SUM(price),0) FROM purchases WHERE user_id=?',(uid,)).fetchone()[0]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/GreenCampus_v5/backend/server.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f3e1b09da80>
+  return c.execute('SELECT COALESCE(SUM(points),0) FROM actions WHERE user_id=?',(uid,)).fetchone()[0]-c.execute('SELECT COALESCE(SUM(price),0) FROM purchases WHERE user_id=?',(uid,)).fetchone()[0]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/GreenCampus_v5/backend/server.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f3e1b09dc60>
+  return c.execute('SELECT COALESCE(SUM(points),0) FROM actions WHERE user_id=?',(uid,)).fetchone()[0]-c.execute('SELECT COALESCE(SUM(price),0) FROM purchases WHERE user_id=?',(uid,)).fetchone()[0]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/GreenCampus_v5/backend/server.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f3e1b09df30>
+  return c.execute('SELECT COALESCE(SUM(points),0) FROM actions WHERE user_id=?',(uid,)).fetchone()[0]-c.execute('SELECT COALESCE(SUM(price),0) FROM purchases WHERE user_id=?',(uid,)).fetchone()[0]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/GreenCampus_v5/backend/server.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f3e1b09de40>
+  return c.execute('SELECT COALESCE(SUM(points),0) FROM actions WHERE user_id=?',(uid,)).fetchone()[0]-c.execute('SELECT COALESCE(SUM(price),0) FROM purchases WHERE user_id=?',(uid,)).fetchone()[0]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/mnt/data/GreenCampus_v5/backend/server.py:29: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f3e1b09e110>
+  return c.execute('SELECT COALESCE(SUM(points),0) FROM actions WHERE user_id=?',(uid,)).fetchone()[0]-c.execute('SELECT COALESCE(SUM(price),0) FROM purchases WHERE user_id=?',(uid,)).fetchone()[0]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/actions HTTP/1.1" 201 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/actions HTTP/1.1" 409 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/ticket HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/actions HTTP/1.1" 409 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/claim HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/claim HTTP/1.1" 400 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/claim HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/claim HTTP/1.1" 400 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/avatar HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/join HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/dm HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "GET /api/dm HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/read HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/admin HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/ticket HTTP/1.1" 400 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/admin HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/admin HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "GET /api/state HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/admin HTTP/1.1" 403 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/admin HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "GET /api/state HTTP/1.1" 401 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/admin HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/admin HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "GET /api/state HTTP/1.1" 401 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "POST /api/admin HTTP/1.1" 200 -
+127.0.0.1 - - [28/Nov/2026 12:07:01] "GET /api/admin HTTP/1.1" 200 -
+.
+----------------------------------------------------------------------
+Ran 2 tests in 2.338s
+
+OK

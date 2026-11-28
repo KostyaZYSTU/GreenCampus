@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: greencampus
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python backend/server.py
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: GC_YANDEX_KEY
+        sync: false
