@@ -13,7 +13,7 @@ class API(unittest.TestCase):
    def req(client,path,data=None):
     if path=='/api/actions' and data is not None:
      data=dict(data,ticket=req(client,'/api/ticket',{'device':'GC-01'})['ticket'])
-     with server.connect() as c:c.execute('DELETE FROM guard')
+     with __import__("contextlib").closing(server.connect()) as c, c:c.execute('DELETE FROM guard')
     return json.load(client.open(urllib.request.Request(url+path,data=None if data is None else json.dumps(data).encode(),headers={'Content-Type':'application/json'})))
    def err(client,path,data,status):
     with self.assertRaises(urllib.error.HTTPError) as e: req(client,path,data)
@@ -48,3 +48,4 @@ class API(unittest.TestCase):
     err(a,'/api/reset/confirm',dict(email=u['email'],code=code,password='newpassword123'),400)
    finally:http.shutdown();http.server_close();t.join()
 if __name__=='__main__':unittest.main()
+

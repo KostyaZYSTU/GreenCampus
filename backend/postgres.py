@@ -27,7 +27,7 @@ class Cursor:
 class Connection:
     def __init__(self,url):
         import psycopg
-        self.pg=psycopg; self.c=psycopg.connect(url,row_factory=row_factory,sslmode='require',connect_timeout=10)
+        self.pg=psycopg; self.c=psycopg.connect(url,row_factory=row_factory,sslmode='disable' if psycopg.conninfo.conninfo_to_dict(url).get('host') in ('127.0.0.1','localhost') else 'require',connect_timeout=10)
     def execute(self,q,args=()):
         try:
             if q=='BEGIN IMMEDIATE': return Cursor(self.c.execute('SELECT pg_advisory_xact_lock(74201)'))
@@ -47,3 +47,4 @@ class Connection:
         if t:self.c.rollback()
         else:self.c.commit()
     def close(self):self.c.close()
+
