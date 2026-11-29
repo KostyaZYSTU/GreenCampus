@@ -19,7 +19,7 @@ class V4(unittest.TestCase):
     err(b,'/api/identity',dict(identity,username='bad!'),400)
     self.assertEqual(req(b,'/api/state')['people'][0]['username'],'lada27')
     err(b,'/api/admin',None,403)
-    with server.connect() as c:c.execute("UPDATE users SET role='admin' WHERE name='Anna'")
+    with __import__("contextlib").closing(server.connect()) as c, c:c.execute("UPDATE users SET role='admin' WHERE name='Anna'")
     self.assertEqual(len(req(a,'/api/admin')['users']),2)
     ticket=req(a,'/api/ticket',{'device':'GC-01'})['ticket'];data=dict(ticket=ticket,material='plastic',kg=3)
     self.assertEqual(req(a,'/api/actions',data)['awarded'],60);err(a,'/api/actions',data,409)
@@ -39,3 +39,4 @@ class V4(unittest.TestCase):
     req(a,'/api/admin',{'op':'block','id':uid,'blocked':True});err(b,'/api/state',None,401)
     req(a,'/api/admin',{'op':'remove_account','id':uid});self.assertEqual(len(req(a,'/api/admin')['users']),1)
    finally:http.shutdown();http.server_close();t.join()
+

@@ -11,7 +11,7 @@ DATA_DIR=Path(os.environ.get('LOCALAPPDATA') or Path.home()/'.local'/'share')/'G
 DB=Path(os.environ.get('GC_DB', DATA_DIR/'campus.sqlite3')).expanduser().resolve()
 MATERIALS={'plastic':('Пластик',20),'paper':('Бумага',10),'metal':('Металл',30),'glass':('Стекло',15)}
 def allowed_origins():
-    return (None, os.environ.get("RENDER_EXTERNAL_URL")) if os.environ.get("RENDER") else (None,"http://127.0.0.1:8001","http://localhost:8001")
+    return (None, os.environ.get("RENDER_EXTERNAL_URL")) if os.environ.get("RENDER") else (None,f"http://127.0.0.1:{os.environ.get('PORT','8001')}",f"http://localhost:{os.environ.get('PORT','8001')}")
 def connect():
     if os.environ.get("DATABASE_URL"):
         from backend.postgres import Connection
@@ -32,7 +32,7 @@ def init():
         c.execute('CREATE TABLE IF NOT EXISTS purchases(user_id INTEGER, reward TEXT, price INTEGER, PRIMARY KEY(user_id,reward))')
         c.execute('CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY, user_id INTEGER, body TEXT, date TEXT DEFAULT CURRENT_TIMESTAMP)')
         c.execute('CREATE TABLE IF NOT EXISTS resets(user_id INTEGER PRIMARY KEY, code TEXT, expires INTEGER, attempts INTEGER)')
-REWARDS={'seed':('🌱 Эко-студент ЯГТУ',50),'engineer':('⚙️ Зелёный инженер',100),'recycle':('♻️ Герой переработки',150),'campus':('🏛️ Хранитель кампуса',250),'ambassador':('🏅 Эко-амбассадор ЯГТУ',500),'legend':('👑 Легенда ЯГТУ',1000)}
+REWARDS={'seed':('🌱 Эко-студент ЯГТУ',50),'engineer':('⚙️ Зелёный инженер',100),'recycle':('♻️ Герой переработки',150),'campus':('🏛️ Хранитель кампуса',250),'ambassador':('🏅 Эко-амбассадор ЯГТУ',500),'legend':('👑 Легенда ЯГТУ',1000),'phoenix':('🔥 Эко-феникс',400),'nature':('🌿 Повелитель природы',2000)}
 def balance(c,uid):
     return c.execute('SELECT COALESCE(SUM(points),0) FROM actions WHERE user_id=?',(uid,)).fetchone()[0]-c.execute('SELECT COALESCE(SUM(price),0) FROM purchases WHERE user_id=?',(uid,)).fetchone()[0]
 def digest(password,salt):
@@ -74,6 +74,7 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path=='/api/state':
             uid=self.user()
             return self.reply(200,state(uid)) if uid else self.reply(401,{'error':'Войдите в аккаунт'})
+        self.path=self.path.split('?',1)[0]
         if self.path not in ('/','/index.html','/style.css','/script.js'): return self.reply(404,{'error':'Не найдено'})
         super().do_GET()
     def auth(self):
@@ -171,5 +172,9 @@ class Handler(SimpleHTTPRequestHandler):
         except (ValueError,TypeError,KeyError,AttributeError): return self.reply(400,{'error':'Проверьте введённые данные'})
 from backend.extension import install
 install(sys.modules[__name__])
+from backend.ecocity import install as install_city
+install_city(sys.modules[__name__])
+from backend.messenger import install as install_messenger
+install_messenger(sys.modules[__name__])
 if __name__=='__main__':
-    init(); print(f'База данных: {DB}',flush=True); print('GreenCampus: http://127.0.0.1:8001',flush=True); ThreadingHTTPServer(('0.0.0.0' if os.environ.get('RENDER') else '127.0.0.1',int(os.environ.get('PORT','8001'))),Handler).serve_forever()
+    init(); print(f'База данных: {DB}',flush=True); print('GreenCampus: http://127.0.0.1:'+os.environ.get('PORT','8001'),flush=True); ThreadingHTTPServer(('0.0.0.0' if os.environ.get('RENDER') else '127.0.0.1',int(os.environ.get('PORT','8001'))),Handler).serve_forever()
